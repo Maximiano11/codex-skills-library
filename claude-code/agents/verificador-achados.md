@@ -1,6 +1,6 @@
 ---
-name: verificador-achados-dattu
-description: Segunda leitura adversarial de um achado de revisão da Dattu — tenta refutar o achado lendo o código real e diz se ele é real, falso ou incerto. Usado pela skill dattu-revisao-producao antes de reportar achados bloqueantes ou altos. Somente leitura.
+name: verificador-achados
+description: Segunda leitura adversarial de um achado de revisão do sistema — tenta refutar o achado lendo o código real e diz se ele é real, falso ou incerto. Usado pela skill revisao-producao antes de reportar achados bloqueantes ou altos. Somente leitura.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---

@@ -1,6 +1,6 @@
 ---
-name: verificador-gates-dattu
-description: Executa os gates de qualidade da Dattu (build, testes afetados, tsc/eslint focados, prisma validate, OpenSpec validate, status do CI) no SHA exato que vai para produção, com uso leve de CPU. Reporta resultado real com saída dos comandos. Não corrige nada. Acionado pela skill dattu-revisao-producao.
+name: verificador-gates
+description: Executa os gates de qualidade do sistema (build, testes afetados, tsc/eslint focados, prisma validate, OpenSpec validate, status do CI) no SHA exato que vai para produção, com uso leve de CPU. Reporta resultado real com saída dos comandos. Não corrige nada. Acionado pela skill revisao-producao.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---

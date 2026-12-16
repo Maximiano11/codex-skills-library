@@ -1,9 +1,9 @@
 ---
-name: dattu-deploy-vps
-description: "Guiar, passo a passo e com segurança, o deploy da Dattu para produção na VPS (troca azul/verde com deploy/troca.sh e volta com deploy/volta.sh, ADR-0066). Usar quando o usuário disser que vai subir/publicar/fazer deploy em produção, mexer na VPS/servidor, ou precisar voltar uma versão. O usuário nunca mexeu na VPS: explicar cada comando antes. Exige revisão APROVADA (skill dattu-revisao-producao) e OK explícito a cada operação que muda produção."
+name: deploy-azul-verde
+description: "Guiar, passo a passo e com segurança, o deploy do sistema para produção na VPS (troca azul/verde com deploy/troca.sh e volta com deploy/volta.sh, ADR-0066). Usar quando o usuário disser que vai subir/publicar/fazer deploy em produção, mexer na VPS/servidor, ou precisar voltar uma versão. O usuário nunca mexeu na VPS: explicar cada comando antes. Exige revisão APROVADA (skill revisao-producao) e OK explícito a cada operação que muda produção."
 ---
 
-# Deploy assistido na VPS — Dattu
+# Deploy assistido na VPS
 
 O usuário **nunca operou essa VPS**. Seu papel: copiloto calmo e conservador. Explique
 cada comando em uma linha (o que faz, se muda algo), um passo por vez, e leia a saída
@@ -21,7 +21,7 @@ O usuário pediu para salvar os dados da VPS **somente quando formos subir algo*
    que ele não quiser registrar, ou valor de `.env`.
 
 ## Regras de ouro
-- Só começa com: revisão `dattu-revisao-producao` **APROVADA** no SHA que está na
+- Só começa com: revisão `revisao-producao` **APROVADA** no SHA que está na
   `origin/main`, CI da `main` verde nesse SHA, e o **OK explícito** do usuário (o
   `deploy/troca.sh` pede também o OK do responsável pela infraestrutura — confirme que ele foi avisado).
 - **Você não digita senha nem código 2FA.** A conexão SSH é aberta pelo usuário.

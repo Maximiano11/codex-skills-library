@@ -45,7 +45,7 @@ geração de imagem usam uma ferramenta MCP de imagem se houver; senão, entrega
 
 A pasta [`claude-code/`](claude-code/README.md) reúne o que se usa para entregar
 demandas do DEVFLOW: o guia do fluxo (testar, revisar, PDF, anexar, enviar para
-revisão), as skills `dattu-revisao-producao`, `dattu-deploy-vps` e
+revisão), as skills `revisao-producao`, `deploy-azul-verde` e
 `gerenciar-limite-de-uso`, seis subagentes de revisão para produção e dois hooks.
 Ficam fora do `manifest.json` e do instalador do Codex. A skill `pdf` da Anthropic,
 usada no fluxo, não está aqui: instale-a pelo Claude.

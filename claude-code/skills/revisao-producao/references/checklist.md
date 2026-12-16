@@ -1,4 +1,4 @@
-# Checklist de produção — Dattu
+# Checklist de produção
 
 Marque cada item: **OK** (com evidência: comando, arquivo:linha, link do CI),
 **FALHA** (vira achado), **N/A** (com motivo) ou **PENDENTE** (vira INCOMPLETA).

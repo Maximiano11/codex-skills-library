@@ -1,15 +1,15 @@
 ---
-name: dattu-revisao-producao
-description: "Revisão e auditoria rigorosa de código da Dattu antes de subir para produção (main). Usar SEMPRE que o usuário pedir para revisar algo para produção, auditar um PR/branch antes do merge na main, perguntar se 'pode subir', 'está pronto para produção', 'preparar para deploy/release', ou revisar um merge em beta/main. Orquestra subagentes especialistas (correção, segurança, banco/migrations, compatibilidade de deploy, gates) e verifica cada achado antes de reportar. Somente leitura: não corrige, não faz merge, não faz push e não faz deploy sem pedido explícito."
+name: revisao-producao
+description: "Revisão e auditoria rigorosa de código do sistema antes de subir para produção (main). Usar SEMPRE que o usuário pedir para revisar algo para produção, auditar um PR/branch antes do merge na main, perguntar se 'pode subir', 'está pronto para produção', 'preparar para deploy/release', ou revisar um merge em beta/main. Orquestra subagentes especialistas (correção, segurança, banco/migrations, compatibilidade de deploy, gates) e verifica cada achado antes de reportar. Somente leitura: não corrige, não faz merge, não faz push e não faz deploy sem pedido explícito."
 ---
 
-# Revisão para produção — Dattu
+# Revisão para produção
 
 Objetivo: **nenhuma mudança chega à produção quebrando o sistema.** Na dúvida, o veredito
 é REPROVADA ou INCOMPLETA, nunca APROVADA. Rigor máximo mesmo em diff pequeno: diff de
 3 linhas numa migration ou num guard de auth é risco alto.
 
-Contexto fixo da Dattu (conferir no repositório, pode ter mudado):
+Contexto fixo do projeto (conferir no repositório, pode ter mudado):
 - Repos `<org>/<repo-back>` (NestJS 11 + Prisma 6 + Postgres + Redis/BullMQ +
   socket.io) e `<org>/<repo-front>` (Next 15 + React 19 + next-auth + React Query).
 - Fluxo de branches: `dev` → `beta` → `main`. Push na `main` gera a imagem no GHCR
@@ -40,11 +40,11 @@ Marcar cada superfície tocada (um arquivo pode ativar várias):
 
 | Superfície | Sinais no diff | Subagente |
 | --- | --- | --- |
-| Lógica / regressão | qualquer `src/` | `revisor-correcao-dattu` |
-| Auth, permissão, multi-conta (`accountId`), segredos, uploads, webhooks, socket | guards, decorators, controllers, `.env*`, `auth`, `jwt`, `webhook`, gateway | `auditor-seguranca-dattu` |
-| Banco | `prisma/schema.prisma`, `prisma/migrations/**`, SQL cru, seeds/backfills | `auditor-banco-dattu` |
-| Deploy / compatibilidade entre versões | Dockerfile*, `docker-compose*`, `deploy/**`, `nginx`, CI, envs novas, jobs/filas BullMQ, contrato de API usado pelo front, `NEXT_PUBLIC_*`, `next.config` | `auditor-deploy-dattu` |
-| Gates (build/test/lint/tsc) | sempre | `verificador-gates-dattu` |
+| Lógica / regressão | qualquer `src/` | `revisor-correcao` |
+| Auth, permissão, multi-conta (`accountId`), segredos, uploads, webhooks, socket | guards, decorators, controllers, `.env*`, `auth`, `jwt`, `webhook`, gateway | `auditor-seguranca` |
+| Banco | `prisma/schema.prisma`, `prisma/migrations/**`, SQL cru, seeds/backfills | `auditor-banco` |
+| Deploy / compatibilidade entre versões | Dockerfile*, `docker-compose*`, `deploy/**`, `nginx`, CI, envs novas, jobs/filas BullMQ, contrato de API usado pelo front, `NEXT_PUBLIC_*`, `next.config` | `auditor-deploy` |
+| Gates (build/test/lint/tsc) | sempre | `verificador-gates` |
 | Interface | `src/app`, componentes do front | skill `ui-ux-visual-auditor` (só se houver tela nova/alterada) |
 
 Risco **alto** automático: migration, auth/permissão, dinheiro (orçamento, pedido,
@@ -55,7 +55,7 @@ pertinentes rodam, sem exceção.
 ## 3. Rodar os subagentes em paralelo
 
 Disparar numa única mensagem os subagentes das superfícies marcadas (o
-`verificador-gates-dattu` sempre). Cada prompt deve conter: caminho do repo/worktree,
+`verificador-gates` sempre). Cada prompt deve conter: caminho do repo/worktree,
 `BASE` e `HEAD`, lista de arquivos da superfície, intenção da mudança e a regra
 "somente leitura". **Não passar sua hipótese** — passar o código, para a leitura não
 ficar ancorada na sua. Para diffs grandes, dividir por módulo em mais de um subagente.
@@ -70,7 +70,7 @@ alto**:
 2. Montar o cenário concreto (entrada/estado → resultado errado). Se der, provar com
    teste focado ou script em dados sintéticos (nunca em banco de produção).
 3. Se não confirmar, rebaixar para "hipótese" ou descartar — dizendo por quê.
-4. Em caso de dúvida séria, lançar o `verificador-achados-dattu` com o achado e o
+4. Em caso de dúvida séria, lançar o `verificador-achados` com o achado e o
    código (não a sua conclusão) para uma segunda leitura adversarial.
 
 ## 5. Checklist obrigatório (marcar cada item com evidência ou "não se aplica")
@@ -100,4 +100,4 @@ Usar o modelo [references/relatorio.md](references/relatorio.md). Regras:
 - Não rodar comandos que alterem banco (`migrate dev`, `migrate reset`, `db push`) —
   nem em banco local sem o usuário pedir.
 - Aprovação da revisão **não é** autorização de deploy. O deploy segue a skill
-  `dattu-deploy-vps`, com o OK explícito do usuário (e do responsável pela infraestrutura, conforme `deploy/troca.sh`).
+  `deploy-azul-verde`, com o OK explícito do usuário (e do responsável pela infraestrutura, conforme `deploy/troca.sh`).

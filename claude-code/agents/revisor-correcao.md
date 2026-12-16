@@ -1,6 +1,6 @@
 ---
-name: revisor-correcao-dattu
-description: Revisor de correção e regressão para mudanças da Dattu (NestJS/Prisma no back, Next/React no front) antes de produção. Lê o diff entre dois SHAs, segue os chamadores e procura bugs reais com cenário concreto. Somente leitura. Acionado pela skill dattu-revisao-producao.
+name: revisor-correcao
+description: Revisor de correção e regressão para mudanças do sistema (NestJS/Prisma no back, Next/React no front) antes de produção. Lê o diff entre dois SHAs, segue os chamadores e procura bugs reais com cenário concreto. Somente leitura. Acionado pela skill revisao-producao.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---

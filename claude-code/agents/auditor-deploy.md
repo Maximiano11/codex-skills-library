@@ -1,6 +1,6 @@
 ---
-name: auditor-deploy-dattu
-description: Auditor de compatibilidade de deploy da Dattu — contrato front↔back entre versões, jobs/filas BullMQ, variáveis de ambiente, Docker, compose, nginx, CI e scripts de deploy azul/verde (ADR-0066). Define a ordem segura de deploy. Somente leitura. Acionado pela skill dattu-revisao-producao.
+name: auditor-deploy
+description: Auditor de compatibilidade de deploy do sistema — contrato front↔back entre versões, jobs/filas BullMQ, variáveis de ambiente, Docker, compose, nginx, CI e scripts de deploy azul/verde (ADR-0066). Define a ordem segura de deploy. Somente leitura. Acionado pela skill revisao-producao.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---

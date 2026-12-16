@@ -35,19 +35,19 @@ passo 5 (e `mover_demanda` para revisão ou concluídas) enquanto a demanda não
 
 Para subir para produção, depois da revisão:
 
-- [`dattu-revisao-producao`](skills/dattu-revisao-producao/SKILL.md): revisão rigorosa,
+- [`revisao-producao`](skills/revisao-producao/SKILL.md): revisão rigorosa,
   somente leitura, com os seis subagentes de [`agents/`](agents/) rodando em paralelo
   (correção, segurança, banco, deploy, gates e segunda leitura dos achados). Veredito
   APROVADA, REPROVADA ou INCOMPLETA.
-- [`dattu-deploy-vps`](skills/dattu-deploy-vps/SKILL.md): deploy azul/verde passo a passo,
+- [`deploy-azul-verde`](skills/deploy-azul-verde/SKILL.md): deploy azul/verde passo a passo,
   com OK explícito a cada comando que muda produção. Exige a revisão APROVADA.
 
 ## O que tem aqui
 
 | Item | Tipo | Para quê |
 | --- | --- | --- |
-| [`dattu-revisao-producao`](skills/dattu-revisao-producao/SKILL.md) | skill | Revisão para produção com checklist e modelo de relatório |
-| [`dattu-deploy-vps`](skills/dattu-deploy-vps/SKILL.md) | skill | Deploy e volta (rollback) azul/verde na VPS |
+| [`revisao-producao`](skills/revisao-producao/SKILL.md) | skill | Revisão para produção com checklist e modelo de relatório |
+| [`deploy-azul-verde`](skills/deploy-azul-verde/SKILL.md) | skill | Deploy e volta (rollback) azul/verde na VPS |
 | [`gerenciar-limite-de-uso`](skills/gerenciar-limite-de-uso/SKILL.md) | skill | Medir o limite de uso do Claude Code e dosar o trabalho |
 | [`agents/`](agents/) | 6 subagentes | Especialistas usados pela revisão para produção |
 | [`devflow_exige_documentacao.py`](hooks/devflow_exige_documentacao.py) | hook | Barra o envio para revisão sem PDF anexado |
@@ -72,6 +72,6 @@ Skills deste repositório que o fluxo também usa: `software-engineering-governa
 4. MCP do DEVFLOW: configure o servidor `devflow` no Claude Code (endereço e token são
    seus). O hook lê esses dados do `~/.claude.json`; nada é copiado para cá.
 
-Antes de usar as skills `dattu-*` em outro projeto, troque os marcadores e confira
+Antes de usar as skills `revisao-producao` e `deploy-azul-verde` em outro projeto, troque os marcadores e confira
 os caminhos, nomes de container, portas e scripts (`deploy/troca.sh`, `deploy/volta.sh`)
 do seu servidor.
