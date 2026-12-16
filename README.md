@@ -35,9 +35,20 @@ git clone https://github.com/Maximiano11/codex-skills-library.git ~/.claude/skil
 ~/.claude/skill-sources/codex-skills-library/scripts/install-claude.sh
 ```
 
-Instala como symlinks em `~/.claude/skills`; para atualizar, `git pull` no clone.
+Instala como symlinks em `~/.claude/skills` (e os subagentes de `claude-code/agents` em
+`~/.claude/agents`); para atualizar, `git pull` no clone. Para outra pasta, passe a raiz
+do perfil (padrão `~/.claude`) como argumento.
 No Claude Code, `AGENTS.md` equivale a `CLAUDE.md` e `$skill` a `/skill`. Skills de
 geração de imagem usam uma ferramenta MCP de imagem se houver; senão, entregam prompts.
+
+### Fluxo de entrega pelo DEVFLOW (só Claude Code)
+
+A pasta [`claude-code/`](claude-code/README.md) reúne o que se usa para entregar
+demandas do DEVFLOW: o guia do fluxo (testar, revisar, PDF, anexar, enviar para
+revisão), as skills `dattu-revisao-producao`, `dattu-deploy-vps` e
+`gerenciar-limite-de-uso`, seis subagentes de revisão para produção e dois hooks.
+Ficam fora do `manifest.json` e do instalador do Codex. A skill `pdf` da Anthropic,
+usada no fluxo, não está aqui: instale-a pelo Claude.
 
 ## Instalação global do Engineering OS
 
@@ -487,6 +498,7 @@ instalação interrompida ou resolver conflitos.
 frameworks/engineering-os/  Framework completo: runtime, 13 skills, 9 workflows e testes
 skills/local/              Skills abertas locais e de terceiros
 skills/system/             Skills abertas de sistema incluídas no snapshot
+claude-code/               Skills, subagentes e hooks do fluxo DEVFLOW (só Claude Code)
 scripts/install_skills.py  Instalador seletivo da biblioteca
 tests/                     Testes isolados do instalador
 CATALOG.md                 Inventário das 79 entradas
@@ -500,6 +512,7 @@ THIRD_PARTY_NOTICES.md      Atribuições e escopo de licenciamento
 - [Capacidades e limites no Codex](frameworks/engineering-os/docs/codex-capabilities.md)
 - [Validação do framework](frameworks/engineering-os/docs/validation.md)
 - [Validação da distribuição open source](VALIDATION.md)
+- [Fluxo de entrega pelo DEVFLOW no Claude Code](claude-code/README.md)
 
 ## Licenças
 

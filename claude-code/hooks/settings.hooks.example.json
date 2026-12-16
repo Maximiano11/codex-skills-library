@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__devflow__enviar_para_revisao|mcp__devflow__mover_demanda",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$HOME/.claude/hooks/devflow_exige_documentacao.py\"",
+            "timeout": 45,
+            "statusMessage": "Conferindo a documentação da demanda no DEVFLOW..."
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Workflow|mcp__ccd_session__start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$HOME/.claude/hooks/limite_de_uso.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__ccd_session_mgmt__get_usage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$HOME/.claude/hooks/limite_de_uso.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$HOME/.claude/hooks/limite_de_uso.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
